@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leyu · 知识库入口</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f6f7f9;
+      color: #1e2a3e;
+      line-height: 1.7;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b1929 0%, #1a2d44 100%);
+      color: #eef3f9;
+      padding: 3rem 1.5rem 3.2rem;
+      text-align: center;
+      border-bottom: 4px solid #2b7d6b;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .sub {
+      font-size: 1.05rem;
+      opacity: 0.8;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.8rem 1.5rem 4rem;
+    }
+
+    /* 目录感布局：两列 + 卡片 */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 720px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      transition: box-shadow 0.2s;
+      border: 1px solid #e9ecf0;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(0, 20, 30, 0.08);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #dce2e9;
+      color: #1a2d44;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #2c3e55;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+
+    .card ul li {
+      padding: 0.35rem 0 0.35rem 1.2rem;
+      position: relative;
+      font-size: 0.92rem;
+      color: #2c3e55;
+    }
+
+    .card ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #2b7d6b;
+      font-weight: bold;
+    }
+
+    .highlight-link {
+      color: #1b6b5a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #8bb7aa;
+      font-weight: 500;
+    }
+
+    .highlight-link:hover {
+      color: #0e4d3e;
+      text-decoration-color: #0e4d3e;
+    }
+
+    .note-area {
+      background: #f0f3f8;
+      border-radius: 18px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.8rem;
+      border-left: 6px solid #2b7d6b;
+    }
+
+    .note-area .note-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: #1a2d44;
+    }
+
+    .note-area p {
+      font-size: 0.94rem;
+      color: #2b3f56;
+    }
+
+    .faq-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 2.4rem;
+    }
+
+    .faq-mini .faq-item {
+      flex: 1 1 240px;
+      background: white;
+      padding: 1.2rem 1.5rem;
+      border-radius: 12px;
+      border: 1px solid #e2e7ed;
+    }
+
+    .faq-mini .faq-item strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      color: #1e2a3e;
+    }
+
+    .faq-mini .faq-item span {
+      font-size: 0.9rem;
+      color: #3d4f66;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #dce2e9;
+      padding-top: 2rem;
+      margin-top: 1.2rem;
+    }
+
+    .info-row .ref {
+      font-size: 0.9rem;
+      color: #4f627a;
+    }
+
+    .info-row .ref a {
+      color: #1b6b5a;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #6b7d94;
+      margin-top: 1.8rem;
+      border-top: 1px solid #dfe4ea;
+      padding-top: 1.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>📚 leyu · 资料查询库</h1>
+    <div class="sub">日常对照 · 延伸阅读 · 条目整理</div>
+  </div>
+
+  <div class="container">
+
+    <!-- 目录感两列：说明区 + 提示区 -->
+    <div class="intro-grid">
+      <div class="card">
+        <h2>📖 说明区 · 内容范围</h2>
+        <p>这个页面整理与 <a href="https://leyu-chinese.com" class="highlight-link">leyu</a> 相关的常见查询场景、术语对照与背景参考。内容偏向实用性，适合需要快速定位信息或进行延伸阅读时使用。</p>
+        <ul>
+          <li>基础条目与概念定义</li>
+          <li>使用场景与适用方向</li>
+          <li>相关资源索引</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>💡 提示区 · 阅读方式</h2>
+        <p>建议先浏览说明区了解整体框架，再根据自身需求查阅具体条目。右侧 FAQ 摘要覆盖了部分常见问题，如需更完整的资料，可前往 <a href="https://leyu-chinese.com" class="highlight-link">leyu</a> 查看详细内容。</p>
+        <ul>
+          <li>条目按主题分组，便于对照</li>
+          <li>部分链接指向外部参考</li>
+          <li>信息定期核对与更新</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 相关信息区  -->
+    <div class="note-area">
+      <div class="note-title">📌 相关信息 · 日常查询场景</div>
+      <p>日常使用中，经常需要快速核对术语含义、查找背景介绍或对比不同来源的表述。本页将常用条目归拢在一起，减少重复搜索。例如：当你在文档中遇到某个表述不确定时，可以回到这里对照基础定义；需要延伸阅读时，也可以通过相关链接跳转到 <a href="https://leyu-chinese.com" class="highlight-link">leyu</a> 的完整内容页。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <h2 style="font-weight:500; font-size:1.2rem; margin-bottom:0.6rem; color:#1a2d44;">❓ 常见问题摘要</h2>
+    <div class="faq-mini">
+      <div class="faq-item">
+        <strong>如何快速定位条目？</strong>
+        <span>按主题分类浏览，也可直接使用页面查找功能。如需更详细的分类索引，可参考 <a href="https://leyu-chinese.com" class="highlight-link">leyu</a> 的目录结构。</span>
+      </div>
+      <div class="faq-item">
+        <strong>信息来源是否可靠？</strong>
+        <span>所有条目均基于公开可查的资料整理，并标注主要参考来源。建议结合原始出处交叉验证。</span>
+      </div>
+      <div class="faq-item">
+        <strong>内容多久更新一次？</strong>
+        <span>根据实际变动不定期更新。重大修正或新增条目会在相关页面注明日期。</span>
+      </div>
+      <div class="faq-item">
+        <strong>能否转载或引用？</strong>
+        <span>可以引用简短片段，但请注明出处并链接回 <a href="https://leyu-chinese.com" class="highlight-link">leyu</a>，避免断章取义。</span>
+      </div>
+    </div>
+
+    <!-- 底部信息行：延伸阅读 + 对照 -->
+    <div class="info-row">
+      <div class="ref">
+        <span>延伸阅读：</span>
+        <a href="https://leyu-chinese.com" class="highlight-link">leyu</a> · 背景与完整索引
+      </div>
+      <div class="ref">
+        <span>对照参考：</span>
+        术语表 / 分类概览
+      </div>
+    </div>
+
+    <div class="footer-note">
+      本页为知识库入口式介绍页 · 内容供查询与对照参考 · 具体信息以 <a href="https://leyu-chinese.com" class="highlight-link" style="text-decoration:underline;">leyu</a> 源站为准
+    </div>
+
+  </div>
+
+</body>
+</html>
